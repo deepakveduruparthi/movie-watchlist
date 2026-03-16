@@ -1,0 +1,151 @@
+<div class="container mt-4">
+
+<h1 class="text-center mb-4">🎬 Movie Watchlist Dashboard</h1>
+
+<div class="row text-center mb-4">
+
+<div class="col-md-3">
+<div class="card bg-primary text-white">
+<div class="card-body">
+<h5>Total Movies</h5>
+<h2>{{movies.length}}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white">
+<div class="card-body">
+<h5>Watched</h5>
+<h2>{{movies.filter(m=>m.status==='Watched').length}}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning text-white">
+<div class="card-body">
+<h5>Not Watched</h5>
+<h2>{{movies.filter(m=>m.status==='Not Watched').length}}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-dark text-white">
+<div class="card-body">
+<h5>Average Rating</h5>
+<h2>
+{{movies.length ? (movies.reduce((a,b)=>a+ +b.rating,0)/movies.length).toFixed(1) : 0}}
+</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="card mb-4">
+<div class="card-body">
+
+<h4>Add Movie</h4>
+
+<div class="row">
+
+<div class="col">
+<input class="form-control" placeholder="Movie Name" [(ngModel)]="movie.name">
+</div>
+
+<div class="col">
+<input class="form-control" placeholder="Genre" [(ngModel)]="movie.genre">
+</div>
+
+<div class="col">
+<input class="form-control" type="number" placeholder="Rating" [(ngModel)]="movie.rating">
+</div>
+
+<div class="col">
+<select class="form-control" [(ngModel)]="movie.status">
+<option value="Watched">Watched</option>
+<option value="Not Watched">Not Watched</option>
+</select>
+</div>
+
+<div class="col">
+<button type="button" class="btn btn-primary w-100" (click)="addMovie()">
+Add
+</button>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="card-body">
+
+<h4>Movies List</h4>
+
+<table class="table table-striped">
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Genre</th>
+<th>Rating</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let m of movies; trackBy: trackById">
+
+<td>{{m.name}}</td>
+<td>{{m.genre}}</td>
+<td>{{m.rating}}</td>
+
+<td>
+<span class="badge bg-success" *ngIf="m.status=='Watched'">Watched</span>
+<span class="badge bg-warning" *ngIf="m.status=='Not Watched'">Pending</span>
+</td>
+
+<td>
+<button type="button" class="btn btn-danger btn-sm" (click)="deleteMovie(m._id)">
+Delete
+</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+<div class="row">
+
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h4>Watch Status</h4>
+<canvas id="movieChart"></canvas>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card">
+<div class="card-body">
+<h4>Ratings Chart</h4>
+<canvas id="ratingChart"></canvas>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
